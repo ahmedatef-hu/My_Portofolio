@@ -21,7 +21,7 @@ export default function About() {
               <div className="info-details">
                 <p><strong>Age:</strong> {age} years old</p>
                 <p><strong>Role:</strong> Full Stack Developer</p>
-                <p><strong>School:</strong> El-Sewedy International Applied Technology School For Software</p>
+                <p><strong>School:</strong> El-Sewedy International For Applied Technology School And Software</p>
               </div>
             </div>
             <div className="info-card">
