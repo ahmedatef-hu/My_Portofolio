@@ -11,6 +11,28 @@ export default function Projects() {
           <div className="section-line"></div>
         </div>
         <div className="projects-grid">
+          <div className="project-card" data-project="yehia">
+            <div className="project-image">
+              <Image src="/images/yehia.png" alt="Yehia Portfolio" className="project-image-icon" width={350} height={250} unoptimized />
+            </div>
+            <div className="project-content">
+              <h3>Yehia - Personal Portfolio</h3>
+              <p>Modern and elegant personal portfolio website showcasing professional work, skills, and achievements with smooth animations and responsive design.</p>
+              <div className="project-tech">
+                <span className="tech-tag">Next.js</span>
+                <span className="tech-tag">React</span>
+                <span className="tech-tag">Portfolio</span>
+                <span className="tech-tag">Responsive</span>
+              </div>
+              <div className="project-actions">
+                <a href="https://yehia.vercel.app/" target="_blank" rel="noopener noreferrer" className="btn btn-primary project-demo-btn">
+                  <i className="fas fa-rocket"></i>
+                  Live Demo
+                </a>
+              </div>
+            </div>
+          </div>
+          
           <div className="project-card" data-project="carboncase">
             <div className="project-image">
               <Image src="/images/Carbon-case.png" alt="Carbon Case" className="project-image-icon" width={350} height={250} unoptimized />
@@ -32,7 +54,7 @@ export default function Projects() {
               </div>
             </div>
           </div>
-          
+
           <div className="project-card" data-project="learnify">
             <div className="project-image">
               <Image src="/images/Learnify.png" alt="Learnify Platform" className="project-image-icon" width={350} height={250} unoptimized />
