@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    unoptimized: true,
+  },
+  reactStrictMode: false, // Disable strict mode to reduce hydration warnings
 };
 
 export default nextConfig;
