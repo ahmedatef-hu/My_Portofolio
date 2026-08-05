@@ -185,7 +185,7 @@ export default function Projects() {
           </div>
           <div className="project-card" data-project="signify">
             <div className="project-image">
-              <Image src="/images/signify.png" alt="Signify" className="project-image-icon" width={350} height={250} unoptimized />
+              <Image src="/images/Signify.png" alt="Signify" className="project-image-icon" width={350} height={250} unoptimized />
             </div>
             <div className="project-content">
               <h3>Signify - Accessibility Platform</h3>
