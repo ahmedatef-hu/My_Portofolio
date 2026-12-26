@@ -1,31 +1,49 @@
-'use client';
+"use client";
 
-import LoadingScreen from '@/components/LoadingScreen';
-import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
-import About from '@/components/About';
-import Experience from '@/components/Experience';
-import Skills from '@/components/Skills';
-import Projects from '@/components/Projects';
-import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
-import ClientScripts from '@/components/ClientScripts';
+import SmoothScroll from "@/components/effects/SmoothScroll";
+import Loader from "@/components/Loader";
+import Cursor from "@/components/Cursor";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import LetsWorkTogether from "@/components/LetsWorkTogether";
+import About from "@/components/About";
+import Skills from "@/components/Skills";
+import HomeServices from "@/components/HomeServices";
+import Experience from "@/components/Experience";
+import Projects from "@/components/Projects";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
+import ScrollProgressUp from "@/components/ScrollProgressUp";
 
 export default function Home() {
   return (
-    <>
-      <LoadingScreen />
-      <div id="main-content" className="main-content" suppressHydrationWarning>
-        <Navbar />
+    <SmoothScroll>
+      <Loader />
+      <Cursor />
+      <Navbar />
+      <main>
         <Hero />
-        <About />
+
+        {/* Responsive Sticky 3-Section Deck matching Munna-Scriptz/Portfolio */}
+        <div className="relative">
+          <div className="relative z-10 md:sticky md:top-0">
+            <LetsWorkTogether />
+          </div>
+          <div className="relative z-20 bg-brand md:sticky md:top-0 md:rounded-t-[32px] md:shadow-[0_-24px_60px_rgba(22,22,22,0.16)]">
+            <About />
+          </div>
+          <div className="relative z-30 bg-brand md:rounded-t-[32px] md:shadow-[0_-24px_60px_rgba(22,22,22,0.12)]">
+            <Skills />
+          </div>
+        </div>
+
+        <HomeServices />
         <Experience />
-        <Skills />
         <Projects />
         <Contact />
-        <Footer />
-      </div>
-      <ClientScripts />
-    </>
+      </main>
+      <Footer />
+      <ScrollProgressUp />
+    </SmoothScroll>
   );
 }

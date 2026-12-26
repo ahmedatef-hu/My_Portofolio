@@ -1,17 +1,29 @@
 import type { Metadata } from "next";
-import "./styles.css";
+import { Big_Shoulders, Poppins } from "next/font/google";
 import Script from "next/script";
+import "./styles.css";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  variable: "--font-poppins",
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
+
+const bigShoulders = Big_Shoulders({
+  subsets: ["latin"],
+  variable: "--font-soldier",
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Ahmed Atef - Front-end Developer",
-  description: "16-year-old passionate developer creating modern, responsive web experiences with cutting-edge technologies and creative design solutions.",
+  title: "Ahmed Atef — Full-Stack Developer | ASP.NET Core & React.js",
+  description:
+    "Results-driven Full-Stack Developer specializing in building scalable web applications and RESTful APIs using ASP.NET Core, Node.js, React.js, and SQL Server.",
   icons: {
-    icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.svg', sizes: '32x32', type: 'image/png' },
-      { url: '/favicon.svg', sizes: '16x16', type: 'image/png' },
-    ],
-    apple: { url: '/favicon.svg', sizes: '180x180' },
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: { url: "/favicon.svg", sizes: "180x180" },
   },
 };
 
@@ -21,20 +33,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-      </head>
-      <body>
+    <html lang="en" className={`${poppins.variable} ${bigShoulders.variable}`}>
+      <body className="bg-brand text-Primary antialiased overflow-x-clip">
         {children}
-        <Script 
+        <Script
           src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
-          strategy="beforeInteractive"
-        />
-        <Script 
-          src="https://cdn.emailjs.com/dist/email.min.js"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
       </body>
     </html>
