@@ -22,8 +22,11 @@ export const metadata: Metadata = {
   description:
     "Results-driven Full-Stack Developer specializing in building scalable web applications and RESTful APIs using ASP.NET Core, Node.js, React.js, and SQL Server.",
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-    apple: { url: "/favicon.svg", sizes: "180x180" },
+    icon: [
+      { url: "/assets/aistudio/image_10777e80.png", type: "image/png" },
+    ],
+    shortcut: "/assets/aistudio/image_10777e80.png",
+    apple: { url: "/assets/aistudio/image_10777e80.png", sizes: "180x180", type: "image/png" },
   },
 };
 
