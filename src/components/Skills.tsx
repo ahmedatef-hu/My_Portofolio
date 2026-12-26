@@ -97,7 +97,10 @@ export default function Skills() {
                     {PROFILE.name}
                   </h3>
                 </div>
-                <span className="rounded-full border border-coffee/40 bg-coffee/15 px-3 py-1 font-poppins text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">
+                <span
+                  className="rounded-full border border-coffee/40 bg-coffee/15 px-3 py-1 font-poppins text-[11px] font-semibold uppercase tracking-[0.12em] text-brand"
+                  suppressHydrationWarning
+                >
                   {age} yrs
                 </span>
               </div>

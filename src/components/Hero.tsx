@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { TypeAnimation } from "react-type-animation";
 import {
@@ -24,6 +25,13 @@ const SOCIAL_ICON_MAP = {
 };
 
 export default function Hero() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setMounted(true), 0);
+    return () => window.clearTimeout(id);
+  }, []);
+
   return (
     <section
       id="home"
@@ -31,11 +39,11 @@ export default function Hero() {
     >
       {/* Subtle signature ambient glow */}
       <div
-        className="pointer-events-none absolute -right-28 top-24 h-[420px] w-[420px] rounded-full bg-coffee/10 blur-[110px]"
+        className="pointer-events-none absolute -right-28 top-24 h-[320px] w-[320px] rounded-full bg-coffee/10 blur-[48px] md:h-[420px] md:w-[420px] md:blur-[110px]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -left-24 bottom-10 h-[340px] w-[340px] rounded-full bg-Primary/5 blur-[95px]"
+        className="pointer-events-none absolute -left-24 bottom-10 h-[260px] w-[260px] rounded-full bg-Primary/5 blur-[40px] md:h-[340px] md:w-[340px] md:blur-[95px]"
         aria-hidden="true"
       />
 
@@ -52,21 +60,25 @@ export default function Hero() {
           </h1>
 
           <div className="mt-4 flex min-h-[44px] items-center font-soldier text-[clamp(28px,4.2vw,48px)] font-semibold uppercase leading-none text-Primary/90">
-            <TypeAnimation
-              sequence={[
-                "Full-Stack Developer",
-                1900,
-                "ASP.NET Core Engineer",
-                1900,
-                "React.js & Next.js Dev",
-                1900,
-                "Problem Solver (C++)",
-                1900,
-              ]}
-              wrapper="span"
-              speed={48}
-              repeat={Infinity}
-            />
+            {mounted ? (
+              <TypeAnimation
+                sequence={[
+                  "Full-Stack Developer",
+                  1900,
+                  "ASP.NET Core Engineer",
+                  1900,
+                  "React.js & Next.js Dev",
+                  1900,
+                  "Problem Solver (C++)",
+                  1900,
+                ]}
+                wrapper="span"
+                speed={48}
+                repeat={Infinity}
+              />
+            ) : (
+              <span>Full-Stack Developer</span>
+            )}
           </div>
 
           <div className="mt-5 max-w-[580px] font-poppins text-[15px] font-medium leading-[1.7] text-Primary/75 sm:text-[17px]">
@@ -140,13 +152,14 @@ export default function Hero() {
         <div className="order-1 mx-auto w-full max-w-[360px] sm:max-w-[440px] lg:order-2 lg:max-w-[510px]">
           <div className="relative flex items-end justify-center">
             <Image
-              src="/assets/aistudio/image_44e8f199.png"
+              src="/images/opt/hero-ahmed.webp"
               alt="Ahmed Atef — Full-Stack Developer"
               width={640}
               height={680}
               priority
+              decoding="async"
               referrerPolicy="no-referrer"
-              className="h-auto w-full select-none object-contain drop-shadow-[0_24px_38px_rgba(22,22,22,0.18)] transition-transform duration-500 hover:scale-[1.02]"
+              className="h-auto w-full select-none object-contain drop-shadow-[0_18px_30px_rgba(22,22,22,0.18)] transition-transform duration-500 hover:scale-[1.02]"
             />
           </div>
         </div>

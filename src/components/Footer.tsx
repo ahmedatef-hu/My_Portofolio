@@ -44,7 +44,7 @@ export default function Footer() {
             <p className="mb-4 font-poppins text-[11px] font-semibold uppercase tracking-[0.22em] text-coffee">
               Pages
             </p>
-            <ul id="FooterLinks" className="flex flex-col gap-2.5 font-poppins text-sm font-medium">
+            <ul className="FooterLinks flex flex-col gap-2.5 font-poppins text-sm font-medium">
               <li>
                 <a href="#home">Home</a>
               </li>
@@ -68,7 +68,7 @@ export default function Footer() {
             <p className="mb-4 font-poppins text-[11px] font-semibold uppercase tracking-[0.22em] text-coffee">
               Services
             </p>
-            <ul id="FooterLinks" className="flex flex-col gap-2.5 font-poppins text-sm font-medium">
+            <ul className="FooterLinks flex flex-col gap-2.5 font-poppins text-sm font-medium">
               <li>
                 <a href="#services">Full-Stack Web Apps</a>
               </li>
@@ -137,7 +137,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-3 border-t border-Primary/12 pt-6 font-poppins text-xs text-Primary/55 sm:flex-row">
-          <p>&copy; {year} {PROFILE.name}. All rights reserved.</p>
+          <p suppressHydrationWarning>&copy; {year} {PROFILE.name}. All rights reserved.</p>
           <p>Crafted in {PROFILE.location}</p>
         </div>
       </div>

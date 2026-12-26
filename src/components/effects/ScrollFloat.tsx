@@ -23,11 +23,11 @@ export default function ScrollFloat({
   textClassName = "",
   animationDuration = 1,
   ease = "back.inOut(2)",
-  scrollStart = "center bottom+=50%",
-  scrollEnd = "bottom bottom-=40%",
-  stagger = 0.03,
+  scrollStart = "top bottom-=5%",
+  scrollEnd = "center center+=12%",
+  stagger = 0.025,
 }: ScrollFloatProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
+  const containerRef = useRef<HTMLSpanElement | null>(null);
 
   const chars = useMemo(() => {
     return children.split("").map((char, index) => (
@@ -42,16 +42,17 @@ export default function ScrollFloat({
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     const charElements = el.querySelectorAll(".float-char");
     const ctx = gsap.context(() => {
       gsap.fromTo(
         charElements,
         {
-          willChange: "opacity, transform",
           opacity: 0,
-          yPercent: 120,
-          scaleY: 2.3,
-          scaleX: 0.7,
+          yPercent: 105,
+          scaleY: 1.85,
+          scaleX: 0.8,
           transformOrigin: "50% 0%",
         },
         {
@@ -76,8 +77,8 @@ export default function ScrollFloat({
   }, [animationDuration, ease, scrollStart, scrollEnd, stagger]);
 
   return (
-    <div ref={containerRef} className={`overflow-hidden ${containerClassName}`}>
+    <span ref={containerRef} className={`inline-block overflow-hidden align-top ${containerClassName}`}>
       <span className={textClassName}>{chars}</span>
-    </div>
+    </span>
   );
 }

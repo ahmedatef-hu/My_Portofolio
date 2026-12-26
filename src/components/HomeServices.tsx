@@ -60,10 +60,9 @@ export default function HomeServices() {
     if (!root) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const mm = gsap.matchMedia();
-
-    mm.add("(min-width: 769px)", () => {
+    const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>(".js-service-card", root);
+      const isMobile = window.matchMedia("(max-width: 768px)").matches;
 
       cards.forEach((card, index) => {
         if (index === cards.length - 1) return;
@@ -71,7 +70,7 @@ export default function HomeServices() {
         const inner = card.querySelector<HTMLElement>(".info-card");
         if (!inner || !nextCard) return;
 
-        const targetScale = 1 - (cards.length - 1 - index) * 0.04;
+        const targetScale = 1 - (cards.length - 1 - index) * (isMobile ? 0.035 : 0.04);
 
         gsap.to(inner, {
           scale: Math.max(0.86, targetScale),
@@ -79,15 +78,15 @@ export default function HomeServices() {
           ease: "none",
           scrollTrigger: {
             trigger: nextCard,
-            start: "top bottom-=10%",
-            end: "top 110px",
+            start: "top bottom-=8%",
+            end: isMobile ? "top 82px" : "top 110px",
             scrub: true,
           },
         });
       });
-    });
+    }, root);
 
-    return () => mm.revert();
+    return () => ctx.revert();
   }, []);
 
   return (

@@ -18,15 +18,18 @@ export default function Loader() {
       return () => window.clearTimeout(id);
     }
 
-    document.documentElement.classList.add("scroll-hide");
-    document.body.classList.add("scroll-hide");
+    const isDesktop = window.matchMedia("(min-width: 769px)").matches;
+    if (isDesktop) {
+      document.documentElement.classList.add("scroll-hide");
+      document.body.classList.add("scroll-hide");
+    }
 
     let current = 0;
     let cancelled = false;
 
     const timer = window.setInterval(() => {
       if (cancelled) return;
-      const step = current < 60 ? 12 : current < 88 ? 8 : 6;
+      const step = isDesktop ? (current < 60 ? 14 : current < 88 ? 10 : 8) : 22;
       current = Math.min(100, current + step);
       setProgress(current);
 

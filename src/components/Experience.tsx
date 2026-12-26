@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import { Briefcase, Calendar } from "lucide-react";
 import ScrollFloat from "@/components/effects/ScrollFloat";
 import { EXPERIENCE } from "@/data/portfolio";
@@ -37,9 +38,13 @@ export default function Experience() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {EXPERIENCE.map((item) => (
-              <article
+            {EXPERIENCE.map((item, idx) => (
+              <motion.article
                 key={item.index}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="group flex flex-col justify-between rounded-[24px] border border-brand/15 bg-brand/[0.06] p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-coffee/60 hover:bg-brand/[0.09]"
               >
                 <div>
@@ -75,7 +80,7 @@ export default function Experience() {
                     ))}
                   </ul>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </div>

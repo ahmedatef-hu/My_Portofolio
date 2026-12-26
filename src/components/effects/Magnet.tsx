@@ -29,9 +29,9 @@ export default function Magnet({
   const magnetRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (disabled) {
-      return;
-    }
+    if (disabled) return;
+    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+    if (!isFinePointer) return;
 
     const handleMouseMove = (e: MouseEvent) => {
       if (!magnetRef.current) return;
@@ -69,7 +69,6 @@ export default function Magnet({
         style={{
           transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
           transition: isActive ? activeTransition : inactiveTransition,
-          willChange: "transform",
         }}
       >
         {children}

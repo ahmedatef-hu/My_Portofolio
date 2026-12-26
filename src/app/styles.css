@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
@@ -8,7 +9,7 @@
 
 @theme {
   --font-poppins: var(--font-poppins), "Poppins", sans-serif;
-  --font-soldier: var(--font-soldier), "Big Shoulders", sans-serif;
+  --font-soldier: "Big Shoulders", sans-serif;
   --color-Primary: #161616;
   --color-second: #212121;
   --color-borderCol: #333332;
@@ -57,6 +58,7 @@
 
 html {
   scroll-behavior: auto;
+  overflow-x: clip;
 }
 
 body {
@@ -461,13 +463,13 @@ body {
 }
 
 /* ------- Footer underline links ------- */
-#FooterLinks li {
+.FooterLinks li {
   position: relative;
   display: inline-block;
   width: fit-content;
 }
 
-#FooterLinks li::after {
+.FooterLinks li::after {
   content: "";
   position: absolute;
   width: 0%;
@@ -478,7 +480,7 @@ body {
   transition: width 0.3s ease;
 }
 
-#FooterLinks li:hover::after {
+.FooterLinks li:hover::after {
   width: 100%;
 }
 
@@ -635,13 +637,16 @@ body {
 }
 
 @media (max-width: 768px) {
+  #ScrollCards .cards {
+    gap: 36px;
+  }
   #ScrollCards .card {
-    position: relative;
-    top: auto;
+    position: sticky;
+    top: 76px;
   }
   #ScrollCards .info-card,
   #ScrollCards .info-card__content {
-    min-height: auto;
+    min-height: 330px;
   }
   .skill-group__header {
     flex-direction: column;

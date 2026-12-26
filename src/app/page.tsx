@@ -26,13 +26,13 @@ export default function Home() {
 
         {/* Responsive Sticky 3-Section Deck matching Munna-Scriptz/Portfolio */}
         <div className="relative">
-          <div className="relative z-10 md:sticky md:top-0">
+          <div className="sticky top-0 z-10">
             <LetsWorkTogether />
           </div>
-          <div className="relative z-20 bg-brand md:sticky md:top-0 md:rounded-t-[32px] md:shadow-[0_-24px_60px_rgba(22,22,22,0.16)]">
+          <div className="relative z-20 rounded-t-[28px] bg-brand shadow-[0_-20px_50px_rgba(22,22,22,0.16)] md:sticky md:top-0 md:rounded-t-[32px] md:shadow-[0_-24px_60px_rgba(22,22,22,0.16)]">
             <About />
           </div>
-          <div className="relative z-30 bg-brand md:rounded-t-[32px] md:shadow-[0_-24px_60px_rgba(22,22,22,0.12)]">
+          <div className="relative z-30 rounded-t-[28px] bg-brand shadow-[0_-20px_50px_rgba(22,22,22,0.12)] md:rounded-t-[32px] md:shadow-[0_-24px_60px_rgba(22,22,22,0.12)]">
             <Skills />
           </div>
         </div>

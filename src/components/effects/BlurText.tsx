@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 
 interface BlurTextProps {
@@ -14,65 +14,76 @@ interface BlurTextProps {
 
 export default function BlurText({
   text,
-  delay = 80,
+  delay = 60,
   className = "",
-  animateBy = "words",
   direction = "top",
   stepDuration = 0.3,
 }: BlurTextProps) {
-  const elements = animateBy === "words" ? text.split(" ") : text.split("");
   const [inView, setInView] = useState(false);
-  const ref = useRef<HTMLDivElement | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const ref = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
-    if (!ref.current) return;
+    const mobile = window.matchMedia("(max-width: 768px)").matches;
+    const id = window.setTimeout(() => setIsMobile(mobile), 0);
+
+    const el = ref.current;
+    if (!el) return () => window.clearTimeout(id);
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setInView(true);
+          observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
     );
-    observer.observe(ref.current);
-    return () => observer.disconnect();
+    observer.observe(el);
+    return () => {
+      window.clearTimeout(id);
+      observer.disconnect();
+    };
   }, []);
 
-  const fromSnapshot = useMemo(
-    () =>
-      direction === "top"
-        ? { filter: "blur(8px)", opacity: 0, y: -24 }
-        : { filter: "blur(8px)", opacity: 0, y: 24 },
-    [direction]
-  );
+  if (isMobile) {
+    return (
+      <motion.span
+        ref={ref}
+        className={`inline-block ${className}`}
+        initial={{ opacity: 0, y: direction === "top" ? -12 : 16 }}
+        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: direction === "top" ? -12 : 16 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {text}
+      </motion.span>
+    );
+  }
 
-  const animateKeyframes = useMemo(
-    () => ({
-      filter: ["blur(8px)", "blur(3px)", "blur(0px)"],
-      opacity: [0, 0.65, 1],
-      y: direction === "top" ? [-24, 3, 0] : [24, -3, 0],
-    }),
-    [direction]
-  );
+  const words = text.split(" ");
 
   return (
-    <div ref={ref} className={`flex flex-wrap ${className}`}>
-      {elements.map((segment, index) => (
+    <span ref={ref} className={`flex flex-wrap ${className}`}>
+      {words.map((word, index) => (
         <motion.span
-          key={`${segment}-${index}`}
-          className="inline-block will-change-[transform,filter,opacity]"
-          initial={fromSnapshot}
-          animate={inView ? animateKeyframes : fromSnapshot}
+          key={`${word}-${index}`}
+          className="inline-block"
+          initial={{ opacity: 0, y: direction === "top" ? -14 : 16 }}
+          animate={
+            inView
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: direction === "top" ? -14 : 16 }
+          }
           transition={{
-            duration: stepDuration * 2,
-            times: [0, 0.5, 1],
-            delay: (index * delay) / 1000,
+            duration: stepDuration * 1.6,
+            delay: Math.min(index * delay, 480) / 1000,
+            ease: [0.22, 1, 0.36, 1],
           }}
         >
-          {segment === " " ? "\u00A0" : segment}
-          {animateBy === "words" && index < elements.length - 1 && "\u00A0"}
+          {word}
+          {index < words.length - 1 && "\u00A0"}
         </motion.span>
       ))}
-    </div>
+    </span>
   );
 }

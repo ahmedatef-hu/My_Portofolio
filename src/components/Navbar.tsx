@@ -88,14 +88,21 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Sticky Navbar */}
-      <header className="fixed left-0 top-0 z-50 flex w-full items-center justify-between px-4 py-3 md:hidden">
+      {/* Mobile Sticky Navbar with Frosted Blur */}
+      <header
+        className={`fixed left-0 top-0 z-50 flex w-full items-center justify-between px-4 py-3 transition-all duration-300 md:hidden ${
+          scrolled
+            ? "border-b border-Primary/10 bg-brand/85 shadow-sm backdrop-blur-md"
+            : "border-b border-Primary/5 bg-brand/70 backdrop-blur-md"
+        }`}
+      >
         <a
           href="#home"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-Primary/15 bg-brand/90 font-soldier text-xl font-bold text-Primary shadow-sm backdrop-blur-md"
+          className="flex items-center gap-1.5 font-soldier text-[28px] font-bold uppercase leading-none tracking-tight text-Primary"
           aria-label="Ahmed Atef Home"
         >
-          A<span className="text-coffee">.</span>
+          <span>AHMED</span>
+          <span className="h-2 w-2 rounded-full bg-coffee" aria-hidden="true" />
         </a>
 
         <button
@@ -103,7 +110,7 @@ export default function Navbar() {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-drawer"
-          className="rounded-full border border-Primary/15 bg-Primary px-5 py-2 font-poppins text-xs font-semibold uppercase tracking-[0.14em] text-brand shadow-md"
+          className="rounded-full border border-Primary/15 bg-Primary px-5 py-2 font-poppins text-[11px] font-semibold uppercase tracking-[0.14em] text-brand shadow-md transition-colors hover:bg-coffee"
         >
           {menuOpen ? "Close" : "Menu"}
         </button>

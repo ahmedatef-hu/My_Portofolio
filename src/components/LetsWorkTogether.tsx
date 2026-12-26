@@ -36,11 +36,11 @@ export default function LetsWorkTogether() {
     <section className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-Primary pb-20 pt-[108px] text-brand md:h-[100svh] md:pb-20 md:pt-[118px]">
       {/* Soft editorial red ambient glows */}
       <div
-        className="pointer-events-none absolute left-[8%] top-[14%] z-0 h-[340px] w-[420px] rounded-full bg-coffee/22 blur-[110px]"
+        className="pointer-events-none absolute left-[8%] top-[14%] z-0 h-[240px] w-[280px] rounded-full bg-coffee/22 blur-[48px] md:h-[340px] md:w-[420px] md:blur-[110px]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute bottom-[10%] right-[10%] z-0 h-[260px] w-[360px] rounded-full bg-coffee/20 blur-[100px]"
+        className="pointer-events-none absolute bottom-[10%] right-[10%] z-0 h-[200px] w-[240px] rounded-full bg-coffee/20 blur-[44px] md:h-[260px] md:w-[360px] md:blur-[100px]"
         aria-hidden="true"
       />
 
@@ -52,7 +52,7 @@ export default function LetsWorkTogether() {
 
       {/* Top Diagonal Marquee — clears the fixed navbar completely */}
       <div
-        className="pointer-events-none absolute left-[-10%] top-[74px] z-[3] w-[120%] rotate-[2.2deg] overflow-hidden border-y border-brand/20 bg-brand/[0.09] py-2 backdrop-blur-sm md:top-[80px] md:py-2.5"
+        className="pointer-events-none absolute left-[-10%] top-[74px] z-[3] w-[120%] rotate-[2.2deg] overflow-hidden border-y border-brand/20 bg-brand/[0.11] py-2 md:top-[80px] md:py-2.5 md:backdrop-blur-sm"
         aria-hidden="true"
       >
         <div
@@ -73,7 +73,7 @@ export default function LetsWorkTogether() {
 
       {/* Bottom Diagonal Marquee — clearly visible inside the viewport */}
       <div
-        className="pointer-events-none absolute bottom-[18px] left-[-10%] z-[3] w-[120%] rotate-[-2.2deg] overflow-hidden border-y border-[#E63946]/55 bg-[#C81E2B]/26 py-2 backdrop-blur-sm md:bottom-[26px] md:py-2.5"
+        className="pointer-events-none absolute bottom-[18px] left-[-10%] z-[3] w-[120%] rotate-[-2.2deg] overflow-hidden border-y border-[#E63946]/55 bg-[#C81E2B]/28 py-2 md:bottom-[26px] md:py-2.5 md:backdrop-blur-sm"
         aria-hidden="true"
       >
         <div
