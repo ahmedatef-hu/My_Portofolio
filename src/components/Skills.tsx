@@ -1,5 +1,8 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   GraduationCap,
   Award,
@@ -10,6 +13,8 @@ import {
 import ScrollFloat from "@/components/effects/ScrollFloat";
 import { TechBrandIcon } from "@/components/TechIcon";
 import { PROFILE, SKILL_GROUPS, calculateAge } from "@/data/portfolio";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const GROUP_SUMMARIES: Record<string, string> = {
   "Backend Development":
@@ -26,9 +31,121 @@ const GROUP_SUMMARIES: Record<string, string> = {
 
 export default function Skills() {
   const age = calculateAge(PROFILE.birthDate);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const panelRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const grid = gridRef.current;
+    const bar = progressBarRef.current;
+    const panel = panelRef.current;
+    if (!section || !grid) return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
+    const ctx = gsap.context(() => {
+      // Subtle crimson scroll rail filling as user scrolls through Skills
+      if (bar) {
+        gsap.fromTo(
+          bar,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: grid,
+              start: "top 80%",
+              end: "bottom 65%",
+              scrub: 0.45,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+      }
+
+      // Each skill group card + pill wave share one single scrubbed timeline
+      const cards = gsap.utils.toArray<HTMLElement>(".skill-group", grid);
+      cards.forEach((card, idx) => {
+        const isFullWidth = card.classList.contains("md:col-span-2");
+        const fromX = !isDesktop || isFullWidth ? 0 : idx % 2 === 0 ? -20 : 20;
+        const pills = card.querySelectorAll<HTMLElement>(".skill-pill");
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: card,
+            start: "top 95%",
+            end: isDesktop ? "top 48%" : "top 60%",
+            scrub: 0.45,
+          },
+        });
+
+        tl.fromTo(
+          card,
+          { y: isDesktop ? 44 : 28, x: fromX, scale: 0.96, opacity: 0.35 },
+          { y: 0, x: 0, scale: 1, opacity: 1, ease: "none", duration: 0.75 },
+          0
+        );
+
+        if (pills.length) {
+          tl.fromTo(
+            pills,
+            { y: 12, scale: 0.92, opacity: 0.25 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              stagger: 0.035,
+              ease: "none",
+              duration: 0.6,
+            },
+            0.12
+          );
+        }
+      });
+
+      // Developer snapshot dark/light panel enters with smooth depth
+      if (panel) {
+        gsap.fromTo(
+          panel,
+          {
+            y: isDesktop ? 36 : 28,
+            x: isDesktop ? 22 : 0,
+            scale: 0.97,
+            opacity: 0.4,
+          },
+          {
+            y: 0,
+            x: 0,
+            scale: 1,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: panel,
+              start: "top 94%",
+              end: isDesktop ? "top 52%" : "top 68%",
+              scrub: 0.45,
+            },
+          }
+        );
+      }
+    }, section);
+
+    const id = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+    return () => {
+      window.clearTimeout(id);
+      ctx.revert();
+    };
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="skills"
       className="flex min-h-[100vh] w-full items-center bg-brand pb-24 pt-20 text-Primary md:pt-24"
     >
@@ -57,13 +174,27 @@ export default function Skills() {
           </ScrollFloat>
         </h2>
 
-        <div className="mt-10 grid grid-cols-1 items-stretch gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(320px,380px)]">
+        {/* Scroll Progress Rail */}
+        <div
+          className="skills-progress-track mx-auto mt-7 h-[2px] max-w-[260px] overflow-hidden rounded-full bg-Primary/12"
+          aria-hidden="true"
+        >
+          <div
+            ref={progressBarRef}
+            className="h-full w-full origin-left scale-x-0 rounded-full bg-coffee"
+          />
+        </div>
+
+        <div
+          ref={gridRef}
+          className="mt-10 grid grid-cols-1 items-stretch gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(320px,380px)]"
+        >
           {/* 5 Skill Group Cards matching reference layout */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {SKILL_GROUPS.map((group) => (
               <article
                 key={group.category}
-                className={`skill-group ${
+                className={`skill-group transform-gpu ${
                   group.category === "Core Competencies" ? "md:col-span-2" : ""
                 }`}
               >
@@ -73,9 +204,12 @@ export default function Skills() {
                 </div>
                 <div className="skill-group__items">
                   {group.items.map((skill) => (
-                    <div key={`${group.category}-${skill}`} className="skill-pill hover-brown">
+                    <div
+                      key={`${group.category}-${skill}`}
+                      className="skill-pill hover-brown transform-gpu"
+                    >
                       <span className="skill-pill__icon">
-                        <TechBrandIcon name={skill} className="h-[17px] w-[17px]" />
+                        <TechBrandIcon name={skill} className="h-[18px] w-[18px]" />
                       </span>
                       <span>{skill}</span>
                     </div>
@@ -86,7 +220,10 @@ export default function Skills() {
           </div>
 
           {/* Dark Developer Activity / Profile Panel */}
-          <aside className="dev-activity flex flex-col justify-between gap-6">
+          <aside
+            ref={panelRef}
+            className="dev-activity transform-gpu flex flex-col justify-between gap-6"
+          >
             <div>
               <div className="flex items-center justify-between border-b border-brand/12 pb-4">
                 <div>

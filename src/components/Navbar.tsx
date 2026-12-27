@@ -19,7 +19,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -38,19 +38,21 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Desktop Navbar */}
-      <header
-        className={`fixed left-0 top-0 z-50 hidden w-full transition-all duration-300 md:block ${
-          scrolled
-            ? "border-b border-Primary/10 bg-brand/85 py-3 backdrop-blur-md"
-            : "bg-transparent py-5"
-        }`}
-      >
-        <div className="container flex items-center justify-between gap-6">
-          <Magnet padding={25} magnetStrength={4}>
+      {/* Desktop Navbar — flat at top, morphs into floating rounded Liquid Glass pill on scroll */}
+      <header className="pointer-events-none fixed left-0 top-0 z-50 hidden w-full md:block">
+        <div
+          className={`site-nav-pill pointer-events-auto mx-auto flex items-center justify-between gap-6 ${
+            scrolled
+              ? "site-nav-pill--scrolled mt-4 w-[min(92vw,960px)] rounded-full py-2 pl-6 pr-2.5"
+              : "mt-0 w-full max-w-[1440px] rounded-none border-transparent bg-transparent px-6 py-5"
+          }`}
+        >
+          <Magnet padding={22} magnetStrength={4}>
             <a
               href="#home"
-              className="hover-this flex items-center gap-2 font-soldier text-[34px] font-bold uppercase leading-none tracking-tight text-Primary"
+              className={`hover-this flex items-center gap-2 font-soldier font-bold uppercase leading-none tracking-tight text-Primary transition-all duration-300 ${
+                scrolled ? "text-[29px]" : "text-[34px]"
+              }`}
             >
               <span>AHMED</span>
               <span className="h-2 w-2 rounded-full bg-coffee" aria-hidden="true" />
@@ -62,7 +64,9 @@ export default function Navbar() {
               <div key={item.href} className="flex items-center">
                 <a
                   href={item.href}
-                  className="NavLinks hover-brown font-poppins text-[13px] font-semibold uppercase tracking-[0.14em] text-Primary"
+                  className={`NavLinks hover-brown font-poppins font-semibold uppercase tracking-[0.14em] text-Primary transition-all duration-300 ${
+                    scrolled ? "text-[12px] rounded-full" : "text-[13px]"
+                  }`}
                 >
                   {item.label}
                 </a>
@@ -73,17 +77,23 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
-            <Magnet padding={28} magnetStrength={4}>
+          <div className="flex items-center gap-2.5">
+            <ThemeToggle className={scrolled ? "h-9 w-9" : ""} />
+            <Magnet padding={24} magnetStrength={4}>
               <a
                 href="#contact"
-                className="hover-this group flex items-center gap-3 rounded-full border border-Primary/20 bg-Primary py-1.5 pl-5 pr-1.5 text-brand transition-colors duration-300 hover:bg-coffee hover:border-coffee"
+                className={`hover-this group flex items-center gap-2.5 rounded-full border border-Primary/20 bg-Primary text-brand transition-all duration-300 hover:border-coffee hover:bg-coffee ${
+                  scrolled ? "py-1 pl-4 pr-1" : "py-1.5 pl-5 pr-1.5"
+                }`}
               >
                 <span className="font-poppins text-xs font-semibold uppercase tracking-[0.12em]">
                   Contact
                 </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-Primary transition-transform duration-300 group-hover:rotate-45">
+                <span
+                  className={`flex items-center justify-center rounded-full bg-brand text-Primary transition-transform duration-300 group-hover:rotate-45 ${
+                    scrolled ? "h-7 w-7" : "h-8 w-8"
+                  }`}
+                >
                   <MdArrowOutward className="text-base" />
                 </span>
               </a>
@@ -92,34 +102,40 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Sticky Navbar with Frosted Blur */}
-      <header
-        className={`fixed left-0 top-0 z-50 flex w-full items-center justify-between px-4 py-3 transition-all duration-300 md:hidden ${
-          scrolled
-            ? "border-b border-Primary/10 bg-brand/85 shadow-sm backdrop-blur-md"
-            : "border-b border-Primary/5 bg-brand/70 backdrop-blur-md"
-        }`}
-      >
-        <a
-          href="#home"
-          className="flex items-center gap-1.5 font-soldier text-[28px] font-bold uppercase leading-none tracking-tight text-Primary"
-          aria-label="Ahmed Atef Home"
+      {/* Mobile Navbar — flat at top, morphs into floating rounded Liquid Glass pill on scroll */}
+      <header className="pointer-events-none fixed left-0 top-0 z-50 w-full md:hidden">
+        <div
+          className={`site-nav-pill pointer-events-auto mx-auto flex items-center justify-between ${
+            scrolled
+              ? "site-nav-pill--scrolled mt-3 w-[calc(100%-24px)] rounded-full px-4 py-2"
+              : "mt-0 w-full rounded-none border-transparent bg-transparent px-4 py-3.5"
+          }`}
         >
-          <span>AHMED</span>
-          <span className="h-2 w-2 rounded-full bg-coffee" aria-hidden="true" />
-        </a>
-
-        <div className="flex items-center gap-2.5">
-          <ThemeToggle />
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-drawer"
-            className="rounded-full border border-Primary/15 bg-Primary px-5 py-2 font-poppins text-[11px] font-semibold uppercase tracking-[0.14em] text-brand shadow-md transition-colors hover:bg-coffee"
+          <a
+            href="#home"
+            className={`flex items-center gap-1.5 font-soldier font-bold uppercase leading-none tracking-tight text-Primary transition-all duration-300 ${
+              scrolled ? "text-[25px]" : "text-[28px]"
+            }`}
+            aria-label="Ahmed Atef Home"
           >
-            {menuOpen ? "Close" : "Menu"}
-          </button>
+            <span>AHMED</span>
+            <span className="h-2 w-2 rounded-full bg-coffee" aria-hidden="true" />
+          </a>
+
+          <div className="flex items-center gap-2">
+            <ThemeToggle className={scrolled ? "h-9 w-9" : ""} />
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-drawer"
+              className={`rounded-full border border-Primary/15 bg-Primary font-poppins text-[11px] font-semibold uppercase tracking-[0.14em] text-brand shadow-md transition-all duration-300 hover:bg-coffee ${
+                scrolled ? "px-4 py-1.5" : "px-5 py-2"
+              }`}
+            >
+              {menuOpen ? "Close" : "Menu"}
+            </button>
+          </div>
         </div>
       </header>
 

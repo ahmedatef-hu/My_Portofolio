@@ -45,10 +45,10 @@ export default function Experience() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="group flex flex-col justify-between rounded-[24px] border border-brand/15 bg-brand/[0.06] p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-coffee/60 hover:bg-brand/[0.09]"
+                className="experience-card group flex flex-col justify-between rounded-[24px] border border-brand/15 bg-brand/[0.06] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-coffee/60 hover:bg-brand/[0.09]"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-4 border-b border-brand/10 pb-5">
+                  <div className="experience-card__top flex items-center justify-between gap-4 border-b border-brand/10 pb-5">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-coffee/20 text-coffee">
                       <Briefcase className="h-5 w-5" />
                     </span>

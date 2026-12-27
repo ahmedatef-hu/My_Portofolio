@@ -15,43 +15,45 @@ import {
   SiMui,
   SiNextdotjs,
   SiNodedotjs,
+  SiOpenrouter,
   SiPostgresql,
   SiPostman,
   SiPython,
   SiReact,
+  SiScrumalliance,
+  SiSharp,
   SiSupabase,
   SiSwagger,
   SiTailwindcss,
   SiTypescript,
   SiVercel,
 } from "react-icons/si";
-import { DiCss3Full, DiMsqlServer } from "react-icons/di";
+import { DiCss3, DiMsqlServer } from "react-icons/di";
 import { RiOpenaiFill } from "react-icons/ri";
 import {
   TbAccessible,
   TbApi,
   TbAppWindow,
-  TbBrandCSharp,
+  TbBinaryTree2,
   TbDatabase,
+  TbDatabaseCog,
   TbDevices,
   TbLanguage,
   TbLayersLinked,
   TbMessageChatbot,
   TbPalette,
   TbRosetteDiscountCheck,
-  TbRoute,
   TbShoppingBag,
   TbStack2,
+  TbUserStar,
   TbWorld,
 } from "react-icons/tb";
 import {
   FaBrain,
   FaChalkboardTeacher,
   FaCloudUploadAlt,
-  FaCode,
-  FaExchangeAlt,
+  FaProjectDiagram,
   FaShieldAlt,
-  FaUsers,
 } from "react-icons/fa";
 
 interface TechIconSpec {
@@ -62,64 +64,78 @@ interface TechIconSpec {
   }>;
   color: string;
   darkColor?: string;
+  bg?: string;
   shortLabel?: string;
+  radius?: string;
 }
 
 const ICON_MAP: Record<string, TechIconSpec> = {
   // Backend & APIs
-  "c#": { icon: TbBrandCSharp, color: "#512BD4", darkColor: "#A78BFA" },
+  "c#": { icon: SiSharp, color: "#512BD4", darkColor: "#A78BFA" },
   "asp.net core web api": {
     icon: SiDotnet,
     color: "#512BD4",
     darkColor: "#A78BFA",
     shortLabel: "ASP.NET Core",
   },
-  "node.js": { icon: SiNodedotjs, color: "#16A34A", darkColor: "#4ADE80" },
-  "express.js": { icon: SiExpress, color: "#161616", darkColor: "#F0EDE6" },
-  express: { icon: SiExpress, color: "#161616", darkColor: "#F0EDE6" },
+  "node.js": { icon: SiNodedotjs, color: "#339933", darkColor: "#4ADE80" },
+  "express.js": { icon: SiExpress, color: "#111111", darkColor: "#F0EDE6" },
+  express: { icon: SiExpress, color: "#111111", darkColor: "#F0EDE6" },
   "entity framework core": {
-    icon: SiDotnet,
-    color: "#6D28D9",
+    icon: TbDatabaseCog,
+    color: "#512BD4",
     darkColor: "#C4B5FD",
     shortLabel: "EF Core",
   },
-  linq: { icon: FaCode, color: "#512BD4", darkColor: "#A78BFA" },
+  linq: { icon: TbBinaryTree2, color: "#512BD4", darkColor: "#A78BFA" },
   "restful apis": { icon: TbApi, color: "#0F172A", darkColor: "#F0EDE6" },
   "jwt authentication": {
     icon: SiJsonwebtokens,
-    color: "#C026D3",
+    color: "#D63AFF",
     darkColor: "#E879F9",
     shortLabel: "JWT Auth",
   },
-  jwt: { icon: SiJsonwebtokens, color: "#C026D3", darkColor: "#E879F9", shortLabel: "JWT" },
+  jwt: { icon: SiJsonwebtokens, color: "#D63AFF", darkColor: "#E879F9", shortLabel: "JWT" },
   "role-based access control (rbac)": {
     icon: FaShieldAlt,
     color: "#C81E2B",
     darkColor: "#FB7185",
     shortLabel: "RBAC",
   },
-  automapper: { icon: FaExchangeAlt, color: "#BE185D", darkColor: "#F472B6" },
-  swagger: { icon: SiSwagger, color: "#65A30D", darkColor: "#A3E635" },
+  automapper: { icon: FaProjectDiagram, color: "#BE185D", darkColor: "#F472B6" },
+  swagger: {
+    icon: SiSwagger,
+    color: "#65A30D",
+    darkColor: "#85EA2D",
+  },
 
   // Frontend & Design
-  "react.js": { icon: SiReact, color: "#0284C7", darkColor: "#38BDF8" },
-  react: { icon: SiReact, color: "#0284C7", darkColor: "#38BDF8" },
-  "next.js": { icon: SiNextdotjs, color: "#111827", darkColor: "#F0EDE6" },
-  typescript: { icon: SiTypescript, color: "#2563EB", darkColor: "#60A5FA" },
+  "react.js": { icon: SiReact, color: "#0891B2", darkColor: "#61DAFB" },
+  react: { icon: SiReact, color: "#0891B2", darkColor: "#61DAFB" },
+  "next.js": { icon: SiNextdotjs, color: "#000000", darkColor: "#F0EDE6" },
+  typescript: { icon: SiTypescript, color: "#3178C6", darkColor: "#60A5FA" },
   "javascript (es6+)": {
     icon: SiJavascript,
-    color: "#CA8A04",
-    darkColor: "#FACC15",
+    color: "#F7DF1E",
+    darkColor: "#F7DF1E",
+    bg: "#161616",
+    radius: "4px",
     shortLabel: "JavaScript",
   },
-  javascript: { icon: SiJavascript, color: "#CA8A04", darkColor: "#FACC15" },
-  "tailwind css": { icon: SiTailwindcss, color: "#0891B2", darkColor: "#22D3EE" },
-  html5: { icon: SiHtml5, color: "#EA580C", darkColor: "#FB923C" },
-  css3: { icon: DiCss3Full, color: "#2563EB", darkColor: "#60A5FA" },
-  bootstrap: { icon: SiBootstrap, color: "#7C3AED", darkColor: "#A78BFA" },
+  javascript: {
+    icon: SiJavascript,
+    color: "#F7DF1E",
+    darkColor: "#F7DF1E",
+    bg: "#161616",
+    radius: "4px",
+  },
+  "tailwind css": { icon: SiTailwindcss, color: "#06B6D4", darkColor: "#38BDF8" },
+  html5: { icon: SiHtml5, color: "#E34F26", darkColor: "#FB923C" },
+  css3: { icon: DiCss3, color: "#1572B6", darkColor: "#60A5FA" },
+  bootstrap: { icon: SiBootstrap, color: "#7952B3", darkColor: "#A78BFA" },
   "material ui (mui)": {
     icon: SiMui,
-    color: "#0284C7",
+    color: "#007FFF",
     darkColor: "#38BDF8",
     shortLabel: "MUI",
   },
@@ -155,31 +171,31 @@ const ICON_MAP: Record<string, TechIconSpec> = {
   },
 
   // Databases
-  "sql server": { icon: DiMsqlServer, color: "#DC2626", darkColor: "#F87171" },
-  postgresql: { icon: SiPostgresql, color: "#3B82F6", darkColor: "#60A5FA" },
-  mongodb: { icon: SiMongodb, color: "#16A34A", darkColor: "#4ADE80" },
-  supabase: { icon: SiSupabase, color: "#059669", darkColor: "#34D399" },
+  "sql server": { icon: DiMsqlServer, color: "#CC2927", darkColor: "#F87171" },
+  postgresql: { icon: SiPostgresql, color: "#4169E1", darkColor: "#60A5FA" },
+  mongodb: { icon: SiMongodb, color: "#47A248", darkColor: "#4ADE80" },
+  supabase: { icon: SiSupabase, color: "#3ECF8E", darkColor: "#34D399" },
   database: { icon: TbDatabase, color: "#0891B2", darkColor: "#22D3EE" },
 
   // Tools, Cloud & AI
-  git: { icon: SiGit, color: "#EA580C", darkColor: "#FB923C" },
-  github: { icon: SiGithub, color: "#111827", darkColor: "#F0EDE6" },
-  vercel: { icon: SiVercel, color: "#111827", darkColor: "#F0EDE6" },
+  git: { icon: SiGit, color: "#F05032", darkColor: "#FB923C" },
+  github: { icon: SiGithub, color: "#181717", darkColor: "#F0EDE6" },
+  vercel: { icon: SiVercel, color: "#000000", darkColor: "#F0EDE6" },
   "openrouter api": {
-    icon: TbRoute,
-    color: "#7C3AED",
-    darkColor: "#A78BFA",
+    icon: SiOpenrouter,
+    color: "#6467F2",
+    darkColor: "#A5B4FC",
     shortLabel: "OpenRouter",
   },
   "openai api": {
     icon: RiOpenaiFill,
-    color: "#059669",
+    color: "#10A37F",
     darkColor: "#34D399",
     shortLabel: "OpenAI API",
   },
   "ai integration": {
     icon: RiOpenaiFill,
-    color: "#059669",
+    color: "#10A37F",
     darkColor: "#34D399",
     shortLabel: "AI Powered",
   },
@@ -189,24 +205,28 @@ const ICON_MAP: Record<string, TechIconSpec> = {
     darkColor: "#C4B5FD",
     shortLabel: "AI Chatbot",
   },
-  postman: { icon: SiPostman, color: "#EA580C", darkColor: "#FB923C" },
+  postman: { icon: SiPostman, color: "#FF6C37", darkColor: "#FB923C" },
   "web app deployment": {
     icon: FaCloudUploadAlt,
     color: "#0284C7",
     darkColor: "#38BDF8",
     shortLabel: "Deployment",
   },
-  python: { icon: SiPython, color: "#2563EB", darkColor: "#60A5FA" },
+  python: { icon: SiPython, color: "#3776AB", darkColor: "#60A5FA" },
 
-  // Competencies & Project Tags
+  // Core Competencies & Project Tags
   "problem-solving": { icon: FaBrain, color: "#C81E2B", darkColor: "#FB7185" },
   "data structures & algorithms (c++)": {
     icon: SiCplusplus,
-    color: "#0284C7",
+    color: "#00599C",
+    darkColor: "#60A5FA",
+  },
+  leadership: { icon: TbUserStar, color: "#0D9488", darkColor: "#2DD4BF" },
+  "agile collaboration": {
+    icon: SiScrumalliance,
+    color: "#009FDA",
     darkColor: "#38BDF8",
   },
-  leadership: { icon: FaUsers, color: "#0D9488", darkColor: "#2DD4BF" },
-  "agile collaboration": { icon: FaUsers, color: "#2563EB", darkColor: "#60A5FA" },
   "presentation skills": { icon: FaChalkboardTeacher, color: "#D97706", darkColor: "#FBBF24" },
   "full-stack": {
     icon: TbStack2,
@@ -259,7 +279,16 @@ export function TechBrandIcon({
 }) {
   const spec = getTechSpec(name);
   const Icon = spec.icon;
-  return <Icon className={className} style={{ color: spec.color }} aria-hidden={true} />;
+  return (
+    <Icon
+      className={className}
+      style={{
+        color: spec.color,
+        ...(spec.bg ? { backgroundColor: spec.bg, borderRadius: spec.radius || "3px" } : {}),
+      }}
+      aria-hidden={true}
+    />
+  );
 }
 
 export function ProjectTechChip({
@@ -295,6 +324,9 @@ export function ProjectTechChip({
       >
         <Icon
           className={compact ? "h-[13px] w-[13px]" : "h-[15px] w-[15px]"}
+          style={
+            spec.bg ? { backgroundColor: spec.bg, borderRadius: spec.radius || "3px" } : undefined
+          }
           aria-hidden={true}
         />
       </span>

@@ -76,13 +76,13 @@ export default function Hero() {
       id="home"
       className="relative flex min-h-screen w-full items-center overflow-x-clip bg-brand pb-14 pt-24 md:pb-20 md:pt-28"
     >
-      {/* Subtle signature ambient glow */}
+      {/* Zero-cost radial-gradient ambient glow (replaces heavy blur-[110px]) */}
       <div
-        className="pointer-events-none absolute -right-28 top-24 h-[320px] w-[320px] rounded-full bg-coffee/10 blur-[48px] md:h-[420px] md:w-[420px] md:blur-[110px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -left-24 bottom-10 h-[260px] w-[260px] rounded-full bg-Primary/5 blur-[40px] md:h-[340px] md:w-[340px] md:blur-[95px]"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(circle at 86% 24%, rgba(200, 30, 43, 0.12), transparent 34%), radial-gradient(circle at 10% 82%, rgba(200, 30, 43, 0.06), transparent 30%)",
+        }}
         aria-hidden="true"
       />
 

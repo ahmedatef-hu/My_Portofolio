@@ -74,7 +74,7 @@ export default function HomeServices() {
 
         gsap.to(inner, {
           scale: Math.max(0.86, targetScale),
-          filter: "brightness(0.76)",
+          opacity: 0.78,
           ease: "none",
           scrollTrigger: {
             trigger: nextCard,

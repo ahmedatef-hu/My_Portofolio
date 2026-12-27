@@ -29,7 +29,7 @@ export default function Loader() {
 
     const timer = window.setInterval(() => {
       if (cancelled) return;
-      const step = isDesktop ? (current < 60 ? 14 : current < 88 ? 10 : 8) : 22;
+      const step = isDesktop ? (current < 60 ? 22 : 18) : 34;
       current = Math.min(100, current + step);
       setProgress(current);
 
@@ -48,16 +48,16 @@ export default function Loader() {
         if (revealRef.current && loaderRef.current) {
           tl.to(revealRef.current, {
             y: "0%",
-            duration: 0.45,
+            duration: 0.34,
             ease: "power3.inOut",
           }).to(
             loaderRef.current,
             {
               yPercent: -100,
-              duration: 0.5,
+              duration: 0.38,
               ease: "power4.inOut",
             },
-            "-=0.12"
+            "-=0.1"
           );
         } else {
           document.documentElement.classList.remove("scroll-hide");
@@ -65,7 +65,7 @@ export default function Loader() {
           setDone(true);
         }
       }
-    }, 95);
+    }, 65);
 
     const safetyTimeout = window.setTimeout(() => {
       if (!cancelled) {
@@ -74,7 +74,7 @@ export default function Loader() {
         document.body.classList.remove("scroll-hide");
         setDone(true);
       }
-    }, 2800);
+    }, 1500);
 
     return () => {
       cancelled = true;
