@@ -6,10 +6,10 @@ import { motion, AnimatePresence } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MdArrowOutward } from "react-icons/md";
-import { LayoutGrid, Workflow } from "lucide-react";
+import { Layers, Palette, Sparkles, Wrench } from "lucide-react";
 import ScrollFloat from "@/components/effects/ScrollFloat";
 import Magnet from "@/components/effects/Magnet";
-import { TechBrandIcon } from "@/components/TechIcon";
+import { ProjectTechChip } from "@/components/TechIcon";
 import { PROJECTS, type ProjectCategory, type ProjectItem } from "@/data/portfolio";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -20,6 +20,12 @@ const CATEGORIES: ProjectCategory[] = [
   "Frontend & UI",
   "AI & Innovation",
 ];
+
+function CategoryIcon({ category, className }: { category: ProjectCategory; className: string }) {
+  if (category === "Full-Stack") return <Layers className={className} aria-hidden="true" />;
+  if (category === "Frontend & UI") return <Palette className={className} aria-hidden="true" />;
+  return <Sparkles className={className} aria-hidden="true" />;
+}
 
 function DesktopProjectCard({ project, idx }: { project: ProjectItem; idx: number }) {
   const [expanded, setExpanded] = useState(false);
@@ -63,12 +69,12 @@ function DesktopProjectCard({ project, idx }: { project: ProjectItem; idx: numbe
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-2 rounded-full border border-coffee/25 bg-coffee/10 px-4 py-1.5 font-poppins text-[11px] font-bold uppercase tracking-[0.12em] text-coffee">
-              <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+              <CategoryIcon category={project.category} className="h-3.5 w-3.5" />
               <span>{project.category}</span>
             </span>
 
             <span className="inline-flex items-center gap-2 rounded-full border border-Primary/12 bg-white/85 px-4 py-1.5 font-poppins text-[11px] font-bold uppercase tracking-[0.12em] text-Primary/70">
-              <Workflow className="h-3.5 w-3.5" aria-hidden="true" />
+              <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{project.tech.length} Tools</span>
             </span>
           </div>
@@ -89,19 +95,9 @@ function DesktopProjectCard({ project, idx }: { project: ProjectItem; idx: numbe
             {expanded ? "LESS" : "MORE"}
           </button>
 
-          <div className="mt-6 flex flex-wrap items-center gap-2.5">
+          <div className="mt-6 flex flex-wrap items-center gap-2">
             {project.tech.map((tech) => (
-              <div
-                key={`${project.id}-${tech}`}
-                title={tech}
-                aria-label={tech}
-                className="group/icon relative flex h-11 w-11 items-center justify-center rounded-full border border-Primary/10 bg-white shadow-[0_3px_10px_rgba(22,22,22,0.06)] transition-all duration-200 hover:-translate-y-1 hover:border-coffee/40 hover:shadow-md"
-              >
-                <TechBrandIcon name={tech} className="h-[19px] w-[19px]" />
-                <span className="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-lg bg-Primary px-2.5 py-1 font-poppins text-[10px] font-semibold text-brand opacity-0 shadow-md transition-opacity duration-200 group-hover/icon:opacity-100">
-                  {tech}
-                </span>
-              </div>
+              <ProjectTechChip key={`${project.id}-${tech}`} name={tech} />
             ))}
           </div>
         </div>
@@ -156,12 +152,12 @@ function MobileProjectCard({ project }: { project: ProjectItem }) {
         {/* Chips */}
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-coffee/25 bg-coffee/10 px-3 py-1 font-poppins text-[10px] font-bold uppercase tracking-[0.1em] text-coffee">
-            <LayoutGrid className="h-3 w-3" aria-hidden="true" />
+            <CategoryIcon category={project.category} className="h-3 w-3" />
             <span>{project.category}</span>
           </span>
 
           <span className="inline-flex items-center gap-1.5 rounded-full border border-Primary/12 bg-white px-3 py-1 font-poppins text-[10px] font-bold uppercase tracking-[0.1em] text-Primary/70">
-            <Workflow className="h-3 w-3" aria-hidden="true" />
+            <Wrench className="h-3 w-3" aria-hidden="true" />
             <span>{project.tech.length} Tools</span>
           </span>
         </div>
@@ -185,16 +181,9 @@ function MobileProjectCard({ project }: { project: ProjectItem }) {
         </button>
 
         {/* Tech Icons */}
-        <div className="mt-3.5 flex flex-wrap items-center gap-2">
+        <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
           {project.tech.map((tech) => (
-            <span
-              key={`mob-${project.id}-${tech}`}
-              title={tech}
-              aria-label={tech}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-Primary/10 bg-white shadow-sm"
-            >
-              <TechBrandIcon name={tech} className="h-[16px] w-[16px]" />
-            </span>
+            <ProjectTechChip key={`mob-${project.id}-${tech}`} name={tech} compact />
           ))}
         </div>
       </div>

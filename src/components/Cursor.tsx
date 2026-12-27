@@ -71,15 +71,21 @@ export default function Cursor() {
       if (!target) return;
 
       if (target.closest(".hover-this") || target.closest(".hover-brown")) {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
         gsap.to(ring, {
           scale: 1,
           backgroundColor: "transparent",
-          borderColor: "#161616",
+          borderColor: isDark ? "rgba(240, 237, 230, 0.78)" : "rgba(22, 22, 22, 0.7)",
           mixBlendMode: "normal",
           duration: 0.25,
           ease: "power2.out",
         });
-        gsap.to(dot, { scale: 1, backgroundColor: "#C81E2B", opacity: 1, duration: 0.2 });
+        gsap.to(dot, {
+          scale: 1,
+          backgroundColor: isDark ? "#E63946" : "#C81E2B",
+          opacity: 1,
+          duration: 0.2,
+        });
       }
     };
 
@@ -120,11 +126,11 @@ export default function Cursor() {
     <div className="pointer-events-none fixed inset-0 z-[110] hidden md:block" aria-hidden="true">
       <div
         ref={ringRef}
-        className="fixed left-0 top-0 h-[40px] w-[40px] rounded-full border border-[#161616]/70"
+        className="cursor-ring fixed left-0 top-0 h-[40px] w-[40px] rounded-full border border-[#161616]/70"
       />
       <div
         ref={dotRef}
-        className="fixed left-0 top-0 h-[7px] w-[7px] rounded-full bg-coffee"
+        className="cursor-dot fixed left-0 top-0 h-[7px] w-[7px] rounded-full bg-coffee"
       />
     </div>
   );

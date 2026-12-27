@@ -66,6 +66,348 @@ body {
   color: #161616;
   font-family: var(--font-poppins);
   overflow-x: clip;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-toggle {
+  border-color: rgba(22, 22, 22, 0.2);
+  background-color: rgba(255, 255, 255, 0.55);
+  color: #161616;
+}
+
+.theme-toggle:hover {
+  border-color: #C81E2B;
+  background-color: #C81E2B;
+  color: #E5E3DC;
+}
+
+/* ================= DARK MODE THEME ================= */
+:root[data-theme="dark"] {
+  --color-coffee: #E63946;
+  --coffee-color: #E63946;
+}
+
+:root[data-theme="dark"] body {
+  background-color: #111110;
+  color: #F0EDE6;
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  border-color: rgba(240, 237, 230, 0.2);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #F0EDE6;
+}
+
+:root[data-theme="dark"] .theme-toggle:hover {
+  border-color: #E63946;
+  background-color: #E63946;
+  color: #111110;
+}
+
+/* Main light sections turn obsidian dark */
+:root[data-theme="dark"] #home,
+:root[data-theme="dark"] #about,
+:root[data-theme="dark"] #skills,
+:root[data-theme="dark"] #services,
+:root[data-theme="dark"] #projects,
+:root[data-theme="dark"] #contact,
+:root[data-theme="dark"] footer {
+  background-color: #111110 !important;
+  color: #F0EDE6 !important;
+}
+
+/* Sticky deck wrappers */
+:root[data-theme="dark"] .sticky-deck-surface {
+  background-color: #111110 !important;
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Frosted navbar in dark mode */
+:root[data-theme="dark"] header {
+  background-color: rgba(17, 17, 16, 0.84) !important;
+  border-color: rgba(240, 237, 230, 0.1) !important;
+}
+
+:root[data-theme="dark"] header a,
+:root[data-theme="dark"] header .NavLinks {
+  color: #F0EDE6;
+}
+
+:root[data-theme="dark"] header .NavLinks:hover {
+  color: #111110;
+}
+
+:root[data-theme="dark"] header a.bg-Primary,
+:root[data-theme="dark"] header button.bg-Primary {
+  background-color: #F0EDE6 !important;
+  color: #111110 !important;
+  border-color: rgba(240, 237, 230, 0.25) !important;
+}
+
+:root[data-theme="dark"] header a.bg-Primary:hover,
+:root[data-theme="dark"] header button.bg-Primary:hover {
+  background-color: #E63946 !important;
+  color: #F0EDE6 !important;
+  border-color: #E63946 !important;
+}
+
+:root[data-theme="dark"] header a.bg-Primary .bg-brand {
+  background-color: #111110 !important;
+  color: #F0EDE6 !important;
+}
+
+:root[data-theme="dark"] .cursor-ring {
+  border-color: rgba(240, 237, 230, 0.78);
+}
+
+:root[data-theme="dark"] .cursor-dot {
+  background-color: #E63946;
+}
+
+/* Invert dark text utilities inside themed light sections */
+:root[data-theme="dark"] #home .text-Primary,
+:root[data-theme="dark"] #about .text-Primary,
+:root[data-theme="dark"] #skills .text-Primary,
+:root[data-theme="dark"] #services .text-Primary,
+:root[data-theme="dark"] #projects .text-Primary,
+:root[data-theme="dark"] #contact .text-Primary,
+:root[data-theme="dark"] footer .text-Primary {
+  color: #F0EDE6 !important;
+}
+
+:root[data-theme="dark"] #home .text-Primary\/90,
+:root[data-theme="dark"] #about .text-Primary\/85,
+:root[data-theme="dark"] #projects .text-Primary\/80,
+:root[data-theme="dark"] footer .text-Primary\/80 {
+  color: rgba(240, 237, 230, 0.86) !important;
+}
+
+:root[data-theme="dark"] #home .text-Primary\/75,
+:root[data-theme="dark"] #about .text-Primary\/70,
+:root[data-theme="dark"] #services .text-Primary\/75,
+:root[data-theme="dark"] #services .text-Primary\/70,
+:root[data-theme="dark"] #projects .text-Primary\/70,
+:root[data-theme="dark"] #projects .text-Primary\/68,
+:root[data-theme="dark"] #projects .text-Primary\/65,
+:root[data-theme="dark"] #contact .text-Primary\/68,
+:root[data-theme="dark"] footer .text-Primary\/65,
+:root[data-theme="dark"] footer .text-Primary\/55,
+:root[data-theme="dark"] #contact .text-Primary\/55 {
+  color: rgba(240, 237, 230, 0.68) !important;
+}
+
+/* Borders inside themed sections */
+:root[data-theme="dark"] #home .border-Primary\/20,
+:root[data-theme="dark"] #about .border-Primary\/12,
+:root[data-theme="dark"] #projects .border-Primary\/10,
+:root[data-theme="dark"] #projects .border-Primary\/12,
+:root[data-theme="dark"] #projects .border-Primary\/15,
+:root[data-theme="dark"] #contact .border-Primary\/10,
+:root[data-theme="dark"] #contact .border-Primary\/12,
+:root[data-theme="dark"] footer .border-Primary\/15,
+:root[data-theme="dark"] footer .border-Primary\/12 {
+  border-color: rgba(240, 237, 230, 0.14) !important;
+}
+
+/* Hero social pills + buttons in dark mode */
+:root[data-theme="dark"] #home a.bg-brand,
+:root[data-theme="dark"] footer a.bg-brand {
+  background-color: #1D1D1C !important;
+  color: #F0EDE6 !important;
+  border-color: rgba(240, 237, 230, 0.2) !important;
+}
+
+:root[data-theme="dark"] #home a.bg-brand:hover,
+:root[data-theme="dark"] footer a.bg-brand:hover {
+  background-color: #E63946 !important;
+  border-color: #E63946 !important;
+  color: #F0EDE6 !important;
+}
+
+:root[data-theme="dark"] .ContactButton {
+  border-color: rgba(240, 237, 230, 0.35);
+  color: #F0EDE6;
+}
+
+:root[data-theme="dark"] .ContactButton::after,
+:root[data-theme="dark"] .ContactButton:hover::before,
+:root[data-theme="dark"] .ContactButton:hover::after {
+  background-color: #F0EDE6;
+}
+
+:root[data-theme="dark"] .ContactButton:hover {
+  color: #111110 !important;
+  border-color: #F0EDE6;
+}
+
+:root[data-theme="dark"] .DownloadCv {
+  border-color: rgba(240, 237, 230, 0.35);
+  color: #F0EDE6;
+}
+
+:root[data-theme="dark"] .DownloadCv::before {
+  background-color: #E63946;
+}
+
+:root[data-theme="dark"] .DownloadCv:hover {
+  color: #F0EDE6;
+  border-color: #F0EDE6;
+}
+
+/* Cards: About education box, Skills groups, Project cards, Contact form */
+:root[data-theme="dark"] #about .bg-white\/45,
+:root[data-theme="dark"] .skill-group,
+:root[data-theme="dark"] #projects article,
+:root[data-theme="dark"] #contact form {
+  background-color: #191918 !important;
+  border-color: rgba(240, 237, 230, 0.12) !important;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.38) !important;
+}
+
+:root[data-theme="dark"] .skill-group__header span {
+  color: #F0EDE6;
+}
+
+:root[data-theme="dark"] .skill-group__header p {
+  color: rgba(240, 237, 230, 0.68);
+}
+
+:root[data-theme="dark"] .skill-pill {
+  background: #272725;
+  color: #F0EDE6;
+  border-color: rgba(240, 237, 230, 0.14);
+}
+
+:root[data-theme="dark"] .skill-pill:hover {
+  background: #E63946;
+  color: #ffffff;
+}
+
+/* Project chips & buttons */
+.project-tech-chip {
+  --chip-active: var(--chip-light);
+  border-color: rgba(22, 22, 22, 0.12);
+  background-color: rgba(255, 255, 255, 0.88);
+  color: #161616;
+  box-shadow: 0 3px 10px rgba(22, 22, 22, 0.05);
+}
+
+.project-tech-chip:hover {
+  border-color: color-mix(in srgb, var(--chip-active) 48%, transparent);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--chip-active) 16%, transparent);
+}
+
+.project-tech-chip__icon {
+  color: var(--chip-active);
+  background-color: color-mix(in srgb, var(--chip-active) 14%, transparent);
+}
+
+:root[data-theme="dark"] .project-tech-chip {
+  --chip-active: var(--chip-dark);
+  border-color: rgba(240, 237, 230, 0.12);
+  background-color: #232321;
+  color: #F0EDE6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="dark"] .project-tech-chip:hover {
+  border-color: color-mix(in srgb, var(--chip-active) 55%, transparent);
+  background-color: #282825;
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--chip-active) 20%, rgba(0, 0, 0, 0.35));
+}
+
+:root[data-theme="dark"] .project-tech-chip__icon {
+  color: var(--chip-active);
+  background-color: color-mix(in srgb, var(--chip-active) 18%, transparent);
+}
+
+:root[data-theme="dark"] #projects .bg-white\/85,
+:root[data-theme="dark"] #projects .bg-white\/50,
+:root[data-theme="dark"] #projects article span.bg-white.px-3,
+:root[data-theme="dark"] #projects article span.bg-brand {
+  background-color: #262624 !important;
+  color: #F0EDE6 !important;
+  border-color: rgba(240, 237, 230, 0.14) !important;
+}
+
+:root[data-theme="dark"] #projects button[aria-selected="true"],
+:root[data-theme="dark"] #projects a.bg-Primary {
+  background-color: #E63946 !important;
+  color: #F0EDE6 !important;
+}
+
+:root[data-theme="dark"] #projects a.bg-Primary:hover {
+  background-color: #F0EDE6 !important;
+  color: #111110 !important;
+}
+
+/* Light service cards turn sleek elevated charcoal in dark mode */
+:root[data-theme="dark"] #ScrollCards .info-card--light {
+  color: #F0EDE6;
+  background: linear-gradient(135deg, #232321, #191918);
+  border-color: rgba(240, 237, 230, 0.14);
+}
+
+:root[data-theme="dark"] #ScrollCards .info-card--light p {
+  color: rgba(240, 237, 230, 0.72) !important;
+}
+
+:root[data-theme="dark"] #ScrollCards .info-card--light .bg-Primary {
+  background-color: rgba(240, 237, 230, 0.1) !important;
+  color: #F0EDE6 !important;
+  border-color: rgba(240, 237, 230, 0.16) !important;
+}
+
+:root[data-theme="dark"] #ScrollCards .info-card--light .text-Primary\/60 {
+  color: rgba(240, 237, 230, 0.62) !important;
+}
+
+:root[data-theme="dark"] #ScrollCards .info-card--light .text-Primary\/15 {
+  color: rgba(240, 237, 230, 0.14) !important;
+}
+
+:root[data-theme="dark"] #services .bg-Primary.text-brand {
+  background-color: #1E1E1D !important;
+  color: #F0EDE6 !important;
+  border-color: rgba(240, 237, 230, 0.2) !important;
+}
+
+/* Contact form inputs in dark mode */
+:root[data-theme="dark"] #contact input,
+:root[data-theme="dark"] #contact textarea {
+  background-color: #232322 !important;
+  color: #F0EDE6 !important;
+  border-color: rgba(240, 237, 230, 0.12);
+}
+
+:root[data-theme="dark"] #contact input:focus,
+:root[data-theme="dark"] #contact textarea:focus {
+  background-color: #2A2A28 !important;
+  border-color: rgba(230, 57, 70, 0.65) !important;
+}
+
+:root[data-theme="dark"] #contact input::placeholder,
+:root[data-theme="dark"] #contact textarea::placeholder {
+  color: rgba(240, 237, 230, 0.42);
+}
+
+:root[data-theme="dark"] #contact button[type="submit"] {
+  --tw-ring-offset-color: #191918;
+}
+
+/* Contact right panel & dev snapshot keep rich dark card look with crisp border */
+:root[data-theme="dark"] #contact aside,
+:root[data-theme="dark"] .dev-activity {
+  background-color: #181817 !important;
+  border-color: rgba(240, 237, 230, 0.14) !important;
+}
+
+:root[data-theme="dark"] .FooterLinks li::after {
+  background-color: #E63946;
+}
+
+:root[data-theme="dark"] .border-t.border-Primary\/15 {
+  border-color: rgba(240, 237, 230, 0.12) !important;
 }
 
 .scroll-hide {

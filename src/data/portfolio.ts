@@ -40,7 +40,7 @@ export const PROFILE = {
   whatsappUrl: "https://wa.me/201065733948",
   location: "6th of October, Giza, Egypt",
   birthDate: "2009-09-01",
-  cvUrl: "/assets/aistudio/Ahmed_Atef_FullStack_CV-v5_6838e4c6.pdf",
+  cvUrl: "/api/cv",
   summary:
     "Results-driven Full-Stack Developer specializing in building scalable web applications and RESTful APIs using ASP.NET Core, Node.js, React.js, and SQL Server. Experienced in delivering production-ready client solutions, AI-integrated platforms, and automated management systems. Strong foundation in software architecture, database design, and competitive problem-solving.",
   education: {
@@ -230,8 +230,26 @@ export const PROJECTS: ProjectItem[] = [
     mutedColor: "rgba(242, 237, 228, 0.78)",
   },
   {
-    id: "quantumsoft",
+    id: "triple-z",
     index: "03",
+    title: "Triple-Z – Sportswear E-Commerce Brand",
+    subtitle: "Sportswear & athletic apparel storefront",
+    summary:
+      "Energetic, responsive e-commerce storefront for Triple-Z sportswear and athletic apparel.",
+    description:
+      "Designed and developed an energetic, responsive e-commerce storefront for the Triple-Z sportswear and athletic apparel brand. Focused on bold visual merchandising, streamlined product browsing, and an optimized mobile-first shopping experience.",
+    tech: ["Web Application", "Responsive E-Commerce UI", "Modern UI/UX"],
+    category: "Frontend & UI",
+    image: "/images/opt/triple-z.webp",
+    liveUrl: "https://triple-z.ai.studio/",
+    liveLabel: "Live Demo",
+    bgColor: "#0A1020",
+    textColor: "#f2ede4",
+    mutedColor: "rgba(242, 237, 228, 0.78)",
+  },
+  {
+    id: "quantumsoft",
+    index: "04",
     title: "QuantumSoft – Corporate Portfolio Website",
     subtitle: "Bilingual AR/EN corporate web platform",
     summary:
@@ -249,7 +267,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "store-okaz",
-    index: "04",
+    index: "05",
     title: "Store Okaz – Luxury E-Commerce Platform",
     subtitle: "Bahraini luxury perfumes & accessories",
     summary:
@@ -267,7 +285,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "walm-cafe",
-    index: "05",
+    index: "06",
     title: "Walm Café – Specialty Coffee Web Experience",
     subtitle: "From Doha to Cairo — Zamalek digital menu",
     summary:
@@ -285,7 +303,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "yam-coffee",
-    index: "06",
+    index: "07",
     title: "Yam Specialty Coffee – Yemeni Coffee Experience",
     subtitle: "Authentic Yemeni coffee & visual storytelling",
     summary:
@@ -303,7 +321,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "kavun-coffee",
-    index: "07",
+    index: "08",
     title: "Kavun Specialty Coffee – Premium Café Website",
     subtitle: "Contemporary specialty café showcase",
     summary:
@@ -321,7 +339,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "signify",
-    index: "08",
+    index: "09",
     title: "Signify – Web Platform for the Deaf and Mute",
     subtitle: "Real-time AI sign language translation",
     summary:
@@ -339,7 +357,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "learnify",
-    index: "09",
+    index: "10",
     title: "Learnify – Student Productivity & Skill-Exchange Platform",
     subtitle: "Peer learning & integrated AI assistant",
     summary:
@@ -357,7 +375,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "bio-in-space",
-    index: "10",
+    index: "11",
     title: "Bio-In Space – NASA Space Apps Challenge",
     subtitle: "Space biology AI chatbot & web platform",
     summary:

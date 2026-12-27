@@ -13,7 +13,7 @@ const poppins = Poppins({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#E5E3DC",
+  themeColor: "#111110",
 };
 
 export const metadata: Metadata = {
@@ -36,11 +36,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={poppins.variable} suppressHydrationWarning>
-      <body
-        className="bg-brand text-Primary antialiased overflow-x-clip"
-        suppressHydrationWarning
-      >
+    <html lang="en" data-theme="dark" className={poppins.variable} suppressHydrationWarning>
+      <body className="antialiased overflow-x-clip" suppressHydrationWarning>
         {children}
         <Script
           src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"

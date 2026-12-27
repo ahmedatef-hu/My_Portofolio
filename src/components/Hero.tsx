@@ -26,11 +26,50 @@ const SOCIAL_ICON_MAP = {
 
 export default function Hero() {
   const [mounted, setMounted] = useState(false);
+  const [downloadingCv, setDownloadingCv] = useState(false);
 
   useEffect(() => {
     const id = window.setTimeout(() => setMounted(true), 0);
     return () => window.clearTimeout(id);
   }, []);
+
+  const handleCvDownload = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (downloadingCv) return;
+    setDownloadingCv(true);
+    try {
+      const response = await fetch(PROFILE.cvUrl, {
+        cache: "no-store",
+        credentials: "same-origin",
+      });
+      if (!response.ok) throw new Error("Download failed");
+
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      const isPdf =
+        bytes.byteLength > 4 &&
+        bytes[0] === 0x25 &&
+        bytes[1] === 0x50 &&
+        bytes[2] === 0x44 &&
+        bytes[3] === 0x46;
+
+      if (!isPdf) throw new Error("Invalid PDF response");
+
+      const blob = new Blob([bytes], { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Ahmed_Atef_FullStack_CV.pdf";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch {
+      window.location.assign(PROFILE.cvUrl);
+    } finally {
+      setDownloadingCv(false);
+    }
+  };
 
   return (
     <section
@@ -105,11 +144,13 @@ export default function Hero() {
               <a
                 href={PROFILE.cvUrl}
                 download="Ahmed_Atef_FullStack_CV.pdf"
+                onClick={handleCvDownload}
+                aria-busy={downloadingCv}
                 className="DownloadCv hover-this gap-2 px-7 py-3 font-poppins text-xs font-semibold uppercase tracking-[0.16em] sm:text-sm"
               >
                 <span className="inline-flex items-center gap-2">
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  DOWNLOAD CV
+                  {downloadingCv ? "DOWNLOADING..." : "DOWNLOAD CV"}
                 </span>
               </a>
             </Magnet>

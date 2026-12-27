@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { LuDot } from "react-icons/lu";
 import { MdArrowOutward } from "react-icons/md";
 import Magnet from "@/components/effects/Magnet";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const NAV_LINKS = [
   { label: "HOME", href: "#home" },
@@ -72,19 +73,22 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <Magnet padding={28} magnetStrength={4}>
-            <a
-              href="#contact"
-              className="hover-this group flex items-center gap-3 rounded-full border border-Primary/20 bg-Primary py-1.5 pl-5 pr-1.5 text-brand transition-colors duration-300 hover:bg-coffee hover:border-coffee"
-            >
-              <span className="font-poppins text-xs font-semibold uppercase tracking-[0.12em]">
-                Contact
-              </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-Primary transition-transform duration-300 group-hover:rotate-45">
-                <MdArrowOutward className="text-base" />
-              </span>
-            </a>
-          </Magnet>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <Magnet padding={28} magnetStrength={4}>
+              <a
+                href="#contact"
+                className="hover-this group flex items-center gap-3 rounded-full border border-Primary/20 bg-Primary py-1.5 pl-5 pr-1.5 text-brand transition-colors duration-300 hover:bg-coffee hover:border-coffee"
+              >
+                <span className="font-poppins text-xs font-semibold uppercase tracking-[0.12em]">
+                  Contact
+                </span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-Primary transition-transform duration-300 group-hover:rotate-45">
+                  <MdArrowOutward className="text-base" />
+                </span>
+              </a>
+            </Magnet>
+          </div>
         </div>
       </header>
 
@@ -105,15 +109,18 @@ export default function Navbar() {
           <span className="h-2 w-2 rounded-full bg-coffee" aria-hidden="true" />
         </a>
 
-        <button
-          type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav-drawer"
-          className="rounded-full border border-Primary/15 bg-Primary px-5 py-2 font-poppins text-[11px] font-semibold uppercase tracking-[0.14em] text-brand shadow-md transition-colors hover:bg-coffee"
-        >
-          {menuOpen ? "Close" : "Menu"}
-        </button>
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            className="rounded-full border border-Primary/15 bg-Primary px-5 py-2 font-poppins text-[11px] font-semibold uppercase tracking-[0.14em] text-brand shadow-md transition-colors hover:bg-coffee"
+          >
+            {menuOpen ? "Close" : "Menu"}
+          </button>
+        </div>
       </header>
 
       {/* Mobile Bottom-Sheet Drawer */}
